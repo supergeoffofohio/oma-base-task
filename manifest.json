@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.supergeoffofohio.baserowtasks",
+  "name": "Baserow Tasks",
+  "version": "0.1.0",
+  "description": "View open tasks and check them off in Baserow.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "Tasks.qml"},
+  "barWidget": {"displayName": "Baserow Tasks", "description": "Open tasks by due date", "category": "Productivity", "allowMultiple": false, "defaultSection": "right"}
+}
