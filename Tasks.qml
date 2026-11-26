@@ -14,9 +14,11 @@ Ui.Panel {
     property var rows: []
     property string message: ""
     property bool busy: false
+    property string today: ""
     readonly property string helper: Quickshell.env("HOME") + "/.config/omarchy/plugins/" + moduleName + "/tasks.py"
 
     function execute(args) {
+        today = Qt.formatDate(new Date(), "yyyy-MM-dd")
         if (busy) return
         busy = true
         worker.command = ["python3", helper].concat(args)
@@ -86,7 +88,9 @@ Ui.Panel {
                 model: root.rows
                 Controls.ScrollBar.vertical: Controls.ScrollBar {}
                 delegate: Row {
+                    id: taskRow
                     required property var modelData
+                    readonly property bool overdue: modelData.due !== "" && modelData.due < root.today
                     width: list.width - 12
                     height: Math.max(36, title.implicitHeight + 8)
                     spacing: 8
@@ -110,7 +114,8 @@ Ui.Panel {
                     Text {
                         id: due
                         anchors.verticalCenter: parent.verticalCenter
-                        color: root.barForeground
+                        color: taskRow.overdue ? Color.urgent : root.barForeground
+                        font.bold: taskRow.overdue
                         text: modelData.due
                         textFormat: Text.PlainText
                     }
